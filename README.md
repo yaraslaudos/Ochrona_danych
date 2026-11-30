@@ -60,3 +60,16 @@ Then open `https://localhost` in your browser.
 - Markdown notes are rendered then stripped of dangerous HTML tags via **bleach whitelist**
 - All traffic forced through **HTTPS** via Nginx
 
+## Setup
+
+1. Create `app/.env` from the template and fill it with random values:
+   ```bash
+   cp app/.env.example app/.env
+   python -c "import secrets; print(secrets.token_hex(32))"   # run twice: AES_KEY, FLASK_SECRET
+   ```
+2. Generate a self-signed certificate:
+   ```bash
+   mkdir -p nginx/certs
+   openssl req -x509 -newkey rsa:2048 -nodes -days 365 \
+     -keyout nginx/certs/server.key -out nginx/certs/server.crt -subj "/CN=localhost"
+   ```
