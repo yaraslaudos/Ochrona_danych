@@ -1,0 +1,6 @@
+app/.env
+nginx/certs/*.key
+nginx/certs/*.crt
+*.db
+__pycache__/
+app/static/qr_codes/
